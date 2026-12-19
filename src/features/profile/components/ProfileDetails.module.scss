@@ -1,0 +1,39 @@
+@use 'abstracts' as *;
+
+.list {
+  margin: 0;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+
+  & + & {
+    border-top: var(--border-width-thin) solid var(--color-border);
+  }
+
+  @include up(tablet) {
+    flex-direction: row;
+    gap: var(--space-lg);
+  }
+}
+
+.label {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+
+  @include up(tablet) {
+    width: var(--size-stat-min);
+  }
+}
+
+.value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

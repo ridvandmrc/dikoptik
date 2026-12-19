@@ -1,0 +1,42 @@
+// Glasses theme for players who wear red-blue or red-green glasses: plain black on white with no colored
+// surfaces, so nothing in the page itself is hidden by a colored lens. The reading bars and the per-eye
+// shapes are not part of the theme: they only appear on the game screen (see features/glasses).
+// Must define the same token names as the other themes.
+:root[data-theme='red-green'] {
+  color-scheme: light;
+
+  --color-bg: var(--palette-white);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-rg-grey-100);
+  --color-overlay: rgb(0 0 0 / 75%);
+
+  --color-text-primary: var(--palette-black);
+  --color-text-secondary: var(--palette-rg-grey-900);
+  --color-link: var(--palette-black);
+
+  --color-border: var(--palette-rg-grey-300);
+  --color-border-strong: var(--palette-black);
+
+  --color-primary: var(--palette-black);
+  --color-primary-hover: var(--palette-rg-grey-700);
+  --color-on-primary: var(--palette-white);
+  --color-secondary: var(--palette-rg-grey-900);
+  --color-secondary-hover: var(--palette-black);
+  --color-on-secondary: var(--palette-white);
+
+  --gradient-brand: linear-gradient(135deg, var(--palette-black) 0%, var(--palette-rg-grey-700) 100%);
+  --color-on-brand: var(--palette-white);
+
+  --color-success: var(--palette-green-900);
+  --color-success-surface: var(--palette-white);
+  --color-warning: var(--palette-brown-900);
+  --color-warning-surface: var(--palette-white);
+  --color-error: var(--palette-red-900);
+  --color-error-surface: var(--palette-white);
+
+  --color-focus: var(--palette-black);
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}

@@ -1,0 +1,38 @@
+.bars {
+  --bar-first: var(--game-red);
+  --bar-second: var(--game-blue);
+  --bar-first-tint: color-mix(in srgb, var(--bar-first) var(--bar-strength), transparent);
+  --bar-second-tint: color-mix(in srgb, var(--bar-second) var(--bar-strength), transparent);
+
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-reading-bars);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bar-first-tint) 0,
+    var(--bar-first-tint) var(--bar-size),
+    transparent var(--bar-size),
+    transparent calc(var(--bar-size) * 2),
+    var(--bar-second-tint) calc(var(--bar-size) * 2),
+    var(--bar-second-tint) calc(var(--bar-size) * 3),
+    transparent calc(var(--bar-size) * 3),
+    transparent calc(var(--bar-size) * 4)
+  );
+
+  &[data-pair='red-green'] {
+    --bar-second: var(--game-green);
+  }
+
+  @for $step from 1 through 5 {
+    &[data-width='#{$step}'] {
+      --bar-size: var(--size-stripe-#{$step});
+    }
+  }
+
+  @for $level from 1 through 10 {
+    &[data-opacity='#{$level}'] {
+      --bar-strength: var(--level-#{$level});
+    }
+  }
+}

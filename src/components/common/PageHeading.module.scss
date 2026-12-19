@@ -1,0 +1,24 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: var(--size-measure);
+}
+
+.title {
+  // Keeps the focused heading clear of the sticky header when focus scrolls it into view.
+  scroll-margin-top: calc(var(--size-header-height) + var(--space-md));
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.inverted {
+  color: inherit;
+}

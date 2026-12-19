@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+.skipLink {
+  @include visually-hidden;
+  z-index: var(--z-skip-link);
+
+  &:focus {
+    position: fixed;
+    top: var(--space-md);
+    inset-inline-start: var(--space-md);
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: var(--space-sm) var(--space-lg);
+    overflow: visible;
+    clip-path: none;
+    border: var(--border-width-control) solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-weight: var(--font-weight-bold);
+  }
+}

@@ -1,0 +1,160 @@
+// Theme-independent design tokens: spacing, sizing, shape, typography, layering and motion.
+:root {
+  // Spacing scale (primitive)
+  --space-scale-1: 0.25rem;
+  --space-scale-2: 0.5rem;
+  --space-scale-3: 0.75rem;
+  --space-scale-4: 1rem;
+  --space-scale-6: 1.5rem;
+  --space-scale-8: 2rem;
+  --space-scale-12: 3rem;
+  --space-scale-16: 4rem;
+
+  // Spacing (semantic)
+  --space-2xs: var(--space-scale-1);
+  --space-xs: var(--space-scale-2);
+  --space-sm: var(--space-scale-3);
+  --space-md: var(--space-scale-4);
+  --space-lg: var(--space-scale-6);
+  --space-xl: var(--space-scale-8);
+  --space-2xl: var(--space-scale-12);
+  --space-3xl: var(--space-scale-16);
+
+  // Sizes
+  --size-touch-target: 2.75rem;
+  --size-control-height: 3rem;
+  --size-checkbox: 1.5rem;
+  --size-icon-sm: 1.25rem;
+  --size-icon-md: 1.5rem;
+  --size-icon-lg: 2rem;
+  --size-icon-xl: 3rem;
+  --size-icon-badge: 4rem;
+  --size-icon-hero: 6rem;
+  --size-bar-width: 0.375rem;
+  --size-bar-height-1: 0.5rem;
+  --size-bar-height-2: 0.875rem;
+  --size-bar-height-3: 1.25rem;
+  --size-header-height: 4rem;
+  --size-sidebar-width: 16rem;
+  --size-content-max: 72rem;
+  --size-form-max: 30rem;
+  --size-dialog-max: 32rem;
+  --size-menu-min: 14rem;
+  --size-card-min: 16rem;
+  --size-stat-min: 10rem;
+  --size-tile-min: 10rem;
+  --size-textarea-min: 8rem;
+  --size-measure: 65ch;
+  --size-range-track: 0.5rem;
+  --size-stimulus: clamp(4rem, 20vw, 8rem);
+  --size-stage-min: 14rem;
+  --size-stripe-1: 1.5rem;
+  --size-stripe-2: 2rem;
+  --size-stripe-3: 3rem;
+  --size-stripe-4: 4rem;
+  --size-stripe-5: 6rem;
+
+  // Shape
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+  --border-width-thin: 1px;
+  --border-width-control: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  // Typography
+  --font-family-system: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-family-readable: Verdana, Tahoma, Geneva, sans-serif;
+  --font-family-serif: Georgia, 'Times New Roman', serif;
+  --font-family-base: var(--font-family-system);
+
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-hero: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+  --font-size-display: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-body: 1.5;
+
+  --opacity-decoration: 0.18;
+
+  // Intensity levels 1-10: per-eye brightness and contrast, and reading-bar opacity.
+  --level-1: 10%;
+  --level-2: 20%;
+  --level-3: 30%;
+  --level-4: 40%;
+  --level-5: 50%;
+  --level-6: 60%;
+  --level-7: 70%;
+  --level-8: 80%;
+  --level-9: 90%;
+  --level-10: 100%;
+
+  // Layering (modal dialogs use the browser top layer)
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-reading-bars: 1;
+  --z-skip-link: 400;
+
+  // Motion
+  --motion-duration-fast: 0.15s;
+  --motion-duration-base: 0.25s;
+  --motion-easing: ease-out;
+  --scroll-behavior: smooth;
+}
+
+// Reduced motion: the operating system preference and the in-app setting both zero the motion tokens.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0.01ms;
+    --motion-duration-base: 0.01ms;
+    --scroll-behavior: auto;
+  }
+}
+
+:root[data-reduce-motion='true'] {
+  --motion-duration-fast: 0.01ms;
+  --motion-duration-base: 0.01ms;
+  --scroll-behavior: auto;
+}
+
+// User text preferences (set on <html> by the preferences provider)
+:root[data-font-size='large'] {
+  font-size: 125%;
+}
+
+:root[data-font-size='larger'] {
+  font-size: 150%;
+}
+
+:root[data-font-size='largest'] {
+  font-size: 200%;
+}
+
+:root[data-line-spacing='relaxed'] {
+  --line-height-body: 1.75;
+}
+
+:root[data-line-spacing='loose'] {
+  --line-height-body: 2;
+}
+
+:root[data-font-family='readable'] {
+  --font-family-base: var(--font-family-readable);
+}
+
+:root[data-font-family='serif'] {
+  --font-family-base: var(--font-family-serif);
+}

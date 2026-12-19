@@ -1,0 +1,28 @@
+@use 'abstracts' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+// One column on mobile; three category tiles side by side from tablet up.
+.categories {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up(tablet) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+
+    > * {
+      width: 100%;
+    }
+  }
+}

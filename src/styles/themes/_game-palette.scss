@@ -1,0 +1,10 @@
+// Colors shared with the games. They do not change with the theme, because a game's red and blue
+// (or green) must stay exactly the colors the player's glasses are tuned for.
+// Games read them as CSS variables, for example `var(--game-red)`.
+:root {
+  --game-red: #ff2d2d;
+  --game-blue: #2d6bff;
+  --game-green: #1fd65f;
+  --game-white: #ffffff;
+  --game-black: #000000;
+}

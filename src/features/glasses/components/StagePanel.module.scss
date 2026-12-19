@@ -1,0 +1,20 @@
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-stage-min);
+  padding: var(--space-xl);
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  &[data-tone='dark'] {
+    background: var(--game-black);
+  }
+
+  &[data-tone='light'] {
+    background: var(--game-white);
+  }
+}

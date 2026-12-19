@@ -1,0 +1,15 @@
+@use 'sass:map';
+
+// Breakpoints are the only tokens that must be SCSS values: media queries cannot read CSS variables.
+// Mobile is the base; every breakpoint is a min-width enhancement.
+$breakpoints: (
+  tablet: 48rem,
+  desktop: 64rem,
+  wide: 80rem,
+);
+
+@mixin up($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

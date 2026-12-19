@@ -1,0 +1,12 @@
+@use 'abstracts' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: var(--size-form-max);
+}
+
+.actions {
+  display: flex;
+}

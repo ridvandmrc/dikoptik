@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+// Mobile-first: header, optional navigation panel, content, footer stacked.
+// Desktop: a sidebar column next to the content.
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @include up(desktop) {
+    display: grid;
+    grid-template-columns: var(--size-sidebar-width) minmax(0, 1fr);
+    grid-template-areas:
+      'header header'
+      'nav main'
+      'footer footer';
+    grid-template-rows: auto 1fr auto;
+  }
+}
+
+.chrome {
+  display: contents;
+}
+
+.main {
+  grid-area: main;
+  flex: 1;
+  width: 100%;
+  max-width: var(--size-content-max);
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+
+  &:focus {
+    outline: none;
+  }
+
+  @include up(tablet) {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+.footer {
+  grid-area: footer;
+  padding: var(--space-lg) var(--space-md);
+  border-top: var(--border-width-thin) solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}

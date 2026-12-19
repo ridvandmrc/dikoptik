@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--size-header-height);
+  padding: var(--space-xs) var(--space-md);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+
+  @include up(tablet) {
+    gap: var(--space-md);
+    padding-inline: var(--space-lg);
+  }
+}
+
+.menuButton {
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width-control) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+
+  @include up(desktop) {
+    display: none;
+  }
+}
+
+.menuLabel {
+  @include visually-hidden-until(tablet);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-inline-start: auto;
+}
+
+.shortcut {
+  @include touch-target;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-surface-muted);
+  }
+}
+
+.shortcutLabel {
+  @include visually-hidden-until(wide);
+}

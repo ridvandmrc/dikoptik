@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-on-brand);
+  overflow: hidden;
+
+  @include up(tablet) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2xl);
+  }
+}
+
+.text {
+  min-width: 0;
+
+  h1 {
+    font-size: var(--font-size-hero);
+  }
+}
+
+// Decorative artwork: low opacity so it never competes with the text.
+.art {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  opacity: var(--opacity-decoration);
+}

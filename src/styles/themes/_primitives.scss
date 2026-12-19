@@ -1,0 +1,78 @@
+// Primitive color scales. Components never read these directly:
+// they are only referenced by the semantic tokens in the theme files.
+:root {
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+
+  --palette-neutral-50: #f6f7fb;
+  --palette-neutral-100: #eceef5;
+  --palette-neutral-200: #d9dce8;
+  --palette-neutral-300: #b8bdd0;
+  --palette-neutral-400: #8c93ab;
+  --palette-neutral-500: #646b85;
+  --palette-neutral-600: #4a5069;
+  --palette-neutral-700: #343950;
+  --palette-neutral-800: #20243a;
+  --palette-neutral-850: #171a2d;
+  --palette-neutral-900: #0f1220;
+
+  --palette-indigo-300: #a5b4fc;
+  --palette-indigo-400: #818cf8;
+  --palette-indigo-700: #4338ca;
+  --palette-indigo-800: #3730a3;
+
+  --palette-teal-400: #2dd4bf;
+  --palette-teal-700: #0f766e;
+  --palette-teal-800: #115e59;
+
+  --palette-green-50: #f0fdf4;
+  --palette-green-300: #86efac;
+  --palette-green-700: #15803d;
+  --palette-green-950: #052e16;
+
+  --palette-amber-50: #fffbeb;
+  --palette-amber-300: #fcd34d;
+  --palette-amber-800: #92400e;
+  --palette-amber-950: #422006;
+
+  --palette-red-50: #fef2f2;
+  --palette-red-300: #fca5a5;
+  --palette-red-700: #b91c1c;
+  --palette-red-950: #450a0a;
+
+  --palette-orange-700: #c2410c;
+
+  --palette-yellow-400: #ffff00;
+  --palette-cyan-400: #00ffff;
+  --palette-green-400: #00ff66;
+  --palette-red-400: #ff8080;
+  --palette-blue-900: #00008b;
+  --palette-green-900: #003300;
+  --palette-red-900: #8b0000;
+  --palette-brown-900: #4a2800;
+
+  // Violet: the brand color of the light and dark themes
+  --palette-violet-50: #f5f3ff;
+  --palette-violet-100: #ede9fe;
+  --palette-violet-200: #ddd6fe;
+  --palette-violet-300: #c4b5fd;
+  --palette-violet-400: #a78bfa;
+  --palette-violet-500: #7c6bb8;
+  --palette-violet-700: #6d28d9;
+  --palette-violet-800: #5b21b6;
+  --palette-violet-900: #4c1d95;
+  --palette-violet-950: #1e1b4b;
+  --palette-ink-700: #4c4780;
+  --palette-ink-900: #0b0720;
+  --palette-ink-850: #150f33;
+  --palette-ink-800: #211850;
+  --palette-ink-700-dark: #2f2670;
+  --palette-ink-300: #c9c4ec;
+  --palette-ink-400: #9b93d6;
+
+  // Red-green reading bars theme: a neutral black and white base so the bars are the only color
+  --palette-rg-grey-100: #f2f2f2;
+  --palette-rg-grey-300: #bfbfbf;
+  --palette-rg-grey-700: #3a3a3a;
+  --palette-rg-grey-900: #262626;
+}

@@ -1,0 +1,12 @@
+// Global styles are limited to design tokens, reset, typography and utilities.
+// Theme files are ordered so that high contrast overrides light and dark.
+@use 'themes/primitives';
+@use 'themes/structure';
+@use 'themes/theme-light';
+@use 'themes/theme-dark';
+@use 'themes/theme-red-green';
+@use 'themes/game-palette';
+@use 'themes/theme-high-contrast';
+@use 'base/reset';
+@use 'base/typography';
+@use 'utilities/utilities';

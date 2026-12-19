@@ -1,0 +1,15 @@
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.alertAction {
+  margin-top: var(--space-sm);
+}

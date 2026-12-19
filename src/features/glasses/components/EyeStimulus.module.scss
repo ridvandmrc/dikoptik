@@ -1,0 +1,37 @@
+.stimulus {
+  display: block;
+  flex-shrink: 0;
+  width: var(--size-stimulus);
+  height: var(--size-stimulus);
+
+  &[data-color='red'] {
+    background: var(--game-red);
+  }
+
+  &[data-color='blue'] {
+    background: var(--game-blue);
+  }
+
+  &[data-color='green'] {
+    background: var(--game-green);
+  }
+
+  &[data-shape='circle'] {
+    border-radius: var(--radius-pill);
+  }
+
+  &[data-shape='square'] {
+    border-radius: var(--radius-md);
+  }
+
+  // Brightness darkens the shape; contrast fades it toward the background.
+  @for $level from 1 through 10 {
+    &[data-brightness='#{$level}'] {
+      filter: brightness(var(--level-#{$level}));
+    }
+
+    &[data-contrast='#{$level}'] {
+      opacity: var(--level-#{$level});
+    }
+  }
+}
