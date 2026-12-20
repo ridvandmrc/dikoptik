@@ -4,7 +4,11 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// The site is published on GitHub Pages as a project page: https://<user>.github.io/dikoptik/
+const BASE_PATH = '/dikoptik/'
+
 export default defineConfig({
+  base: BASE_PATH,
   css: {
     preprocessorOptions: {
       // Lets every SCSS module write `@use 'abstracts' as *` instead of a relative path.
@@ -23,7 +27,8 @@ export default defineConfig({
         theme_color: '#0b5cd5',
         background_color: '#ffffff',
         display: 'standalone',
-        start_url: '/',
+        start_url: BASE_PATH,
+        scope: BASE_PATH,
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       workbox: { globPatterns: ['**/*.{js,css,html,svg,json}'] },
