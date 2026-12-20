@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.hud {
+  position: relative;
+  z-index: var(--z-game-ui);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-text-primary);
+
+  @include up(tablet) {
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+.chip {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-text-primary);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.next {
+  padding: var(--space-2xs) var(--space-md);
+  border: var(--border-width-control) solid var(--color-text-primary);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  animation: next-pop var(--motion-duration-base) var(--motion-easing);
+}
+
+@keyframes next-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

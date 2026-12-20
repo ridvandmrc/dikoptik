@@ -1,0 +1,20 @@
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.canvasHost {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  // Taps go to the game; the browser must not zoom or scroll on them.
+  touch-action: manipulation;
+
+  canvas {
+    display: block;
+  }
+}

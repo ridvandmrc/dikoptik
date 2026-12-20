@@ -27,6 +27,8 @@ export interface Game {
   categoryId: CategoryId
   titleKey: TranslationKey
   summaryKey: TranslationKey
+  // How to play. Shown above the game screen when the game is playable.
+  instructionsKey?: TranslationKey
   thumbnailIcon: LucideIcon
   thumbnailTone: ThumbnailTone
   difficulty: Difficulty

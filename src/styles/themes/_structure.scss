@@ -1,4 +1,6 @@
 // Theme-independent design tokens: spacing, sizing, shape, typography, layering and motion.
+@use 'abstracts' as *;
+
 :root {
   // Spacing scale (primitive)
   --space-scale-1: 0.25rem;
@@ -48,6 +50,10 @@
   --size-range-track: 0.5rem;
   --size-stimulus: clamp(4rem, 20vw, 8rem);
   --size-stage-min: 14rem;
+  // Space taken by everything above the game stage (header, title, instructions, toolbar, spacing).
+  // The stage uses the rest of the screen, so the whole game fits without scrolling.
+  --size-game-chrome: 25rem;
+  --size-stage-game: clamp(12rem, calc(100dvh - var(--size-game-chrome)), 15rem);
   --size-stripe-1: 1.5rem;
   --size-stripe-2: 2rem;
   --size-stripe-3: 3rem;
@@ -106,6 +112,8 @@
   --z-header: 100;
   --z-dropdown: 200;
   --z-reading-bars: 1;
+  --z-game-ui: 2;
+  --z-immersive: 500;
   --z-skip-link: 400;
 
   // Motion
@@ -113,6 +121,12 @@
   --motion-duration-base: 0.25s;
   --motion-easing: ease-out;
   --scroll-behavior: smooth;
+}
+
+@include up(tablet) {
+  :root {
+    --size-game-chrome: 19rem;
+  }
 }
 
 // Reduced motion: the operating system preference and the in-app setting both zero the motion tokens.

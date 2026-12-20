@@ -14,7 +14,22 @@
     background: var(--game-black);
   }
 
+  // The game follows the theme: any theme only has to define --color-game-stage.
+  &[data-tone='theme'] {
+    background: var(--color-game-stage);
+  }
+
   &[data-tone='light'] {
     background: var(--game-white);
   }
+}
+
+// Games take the whole panel; the page decides how tall it is through --size-stage-game.
+.panel[data-fill='true'] {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: var(--size-stage-game);
+  padding: 0;
 }

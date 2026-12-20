@@ -222,5 +222,20 @@
   "gamePlay.allSettings": "All glasses settings",
   "gamePlay.back": "Back to visual games",
   "gamePlay.notFound.title": "Game not found",
-  "gamePlay.notFound.message": "This game does not exist. Go back to the list of visual games."
+  "gamePlay.notFound.message": "This game does not exist. Go back to the list of visual games.",
+  "gamePlay.fullscreen": "Full screen",
+  "balloonPop.instructions": "Pop the red balloons in order, from the smallest number to the biggest. Do not pop the balloons of the other color.",
+  "balloonPop.hud.next": "Next: {value}",
+  "balloonPop.hud.mistakes.one": "{count} mistake",
+  "balloonPop.hud.mistakes.other": "{count} mistakes",
+  "balloonPop.list.label": "Balloons",
+  "balloonPop.balloon.target": "Number {value}, {color} balloon",
+  "balloonPop.balloon.distractor": "Do not pop: balloon of another color",
+  "balloonPop.feedback.correct": "Popped. Next: {next}.",
+  "balloonPop.feedback.wrongOrder": "Not yet. Pop {value} first.",
+  "balloonPop.feedback.distractor": "That is not a red balloon. Pop the red ones in order.",
+  "balloonPop.feedback.complete.one": "All balloons popped with {count} mistake.",
+  "balloonPop.feedback.complete.other": "All balloons popped with {count} mistakes.",
+  "balloonPop.complete.title": "All balloons popped!",
+  "balloonPop.complete.replay": "Play again"
 }

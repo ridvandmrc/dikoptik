@@ -8,10 +8,11 @@ export const GAMES: readonly Game[] = [
     categoryId: 'visual',
     titleKey: 'games.balloonPop.title',
     summaryKey: 'games.balloonPop.summary',
+    instructionsKey: 'balloonPop.instructions',
     thumbnailIcon: Balloon,
     thumbnailTone: 'primary',
     difficulty: 'easy',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 'puzzle-merge',

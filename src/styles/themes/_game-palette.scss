@@ -5,6 +5,11 @@
   --game-red: #ff2d2d;
   --game-blue: #2d6bff;
   --game-green: #1fd65f;
+  // Balloon colors that are neither the target red nor the lens colors. Far apart in hue, so every balloon is easy to tell apart.
+  --game-yellow: #ffe033;
+  --game-purple: #a54dff;
+  --game-orange: #ff9020;
+  --game-cyan: #1ad6e6;
   --game-white: #ffffff;
   --game-black: #000000;
 }

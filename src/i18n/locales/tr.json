@@ -222,5 +222,20 @@
   "gamePlay.allSettings": "Tüm gözlük ayarları",
   "gamePlay.back": "Görme oyunlarına dön",
   "gamePlay.notFound.title": "Oyun bulunamadı",
-  "gamePlay.notFound.message": "Böyle bir oyun yok. Görme oyunları listesine dönün."
+  "gamePlay.notFound.message": "Böyle bir oyun yok. Görme oyunları listesine dönün.",
+  "gamePlay.fullscreen": "Tam ekran",
+  "balloonPop.instructions": "Kırmızı balonları küçük sayıdan büyük sayıya doğru sırayla patlatın. Diğer renkteki balonlara dokunmayın.",
+  "balloonPop.hud.next": "Sıradaki: {value}",
+  "balloonPop.hud.mistakes.one": "{count} hata",
+  "balloonPop.hud.mistakes.other": "{count} hata",
+  "balloonPop.list.label": "Balonlar",
+  "balloonPop.balloon.target": "Sayı {value}, {color} balon",
+  "balloonPop.balloon.distractor": "Patlatma: başka renkte balon",
+  "balloonPop.feedback.correct": "Patladı. Sıradaki: {next}.",
+  "balloonPop.feedback.wrongOrder": "Henüz değil. Önce {value} balonunu patlatın.",
+  "balloonPop.feedback.distractor": "Bu kırmızı bir balon değil. Kırmızıları sırayla patlatın.",
+  "balloonPop.feedback.complete.one": "Tüm balonlar patladı, {count} hata.",
+  "balloonPop.feedback.complete.other": "Tüm balonlar patladı, {count} hata.",
+  "balloonPop.complete.title": "Tüm balonlar patladı!",
+  "balloonPop.complete.replay": "Tekrar oyna"
 }

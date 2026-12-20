@@ -7,6 +7,7 @@ import { PageHeading } from '../../../components/common/PageHeading'
 import { useAsyncResource } from '../../../hooks/useAsyncResource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { GameStage } from '../components/GameStage'
+import { GAME_SCREENS } from '../data/gameScreens'
 import { mockGamesService } from '../services/gamesService'
 import styles from './GamePlayPage.module.scss'
 
@@ -22,7 +23,10 @@ export function GamePlayPage() {
         {(found) =>
           found ? (
             <>
-              <PageHeading title={t(found.titleKey)} subtitle={t(found.summaryKey)} />
+              <PageHeading
+                title={t(found.titleKey)}
+                subtitle={GAME_SCREENS[found.id] ? undefined : t(found.summaryKey)}
+              />
               <GameStage game={found} />
             </>
           ) : (

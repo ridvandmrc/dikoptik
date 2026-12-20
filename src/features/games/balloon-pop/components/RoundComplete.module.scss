@@ -1,0 +1,60 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-game-ui);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--color-overlay);
+  animation: overlay-in var(--motion-duration-base) var(--motion-easing);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--size-dialog-max);
+  padding: var(--space-xl);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  text-align: center;
+  animation: panel-in calc(var(--motion-duration-base) * 1.6) var(--motion-easing);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateY(var(--space-lg)) scale(0.9);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(0) scale(1.03);
+  }
+}

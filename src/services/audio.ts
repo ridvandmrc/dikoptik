@@ -1,21 +1,41 @@
-const PREVIEW_FREQUENCY_HZ = 440
-const PREVIEW_DURATION_S = 0.4
-const PREVIEW_MAX_GAIN = 0.4
+const MAX_GAIN = 0.4
 
-// Plays a short tone so players can check their volume. Only call this from a user action.
-export function playPreviewTone(volume: number): boolean {
+interface ToneOptions {
+  frequency: number
+  duration: number
+  volume: number
+  type?: OscillatorType
+}
+
+// Plays one short tone. Only call this from a user action, because browsers block sound before one.
+function playTone({ frequency, duration, volume, type = 'sine' }: ToneOptions): boolean {
   if (typeof window.AudioContext !== 'function') return false
   const context = new window.AudioContext()
   const oscillator = context.createOscillator()
   const gain = context.createGain()
-  oscillator.frequency.value = PREVIEW_FREQUENCY_HZ
-  gain.gain.value = (volume / 100) * PREVIEW_MAX_GAIN
+  oscillator.type = type
+  oscillator.frequency.value = frequency
+  gain.gain.value = (volume / 100) * MAX_GAIN
   oscillator.connect(gain)
   gain.connect(context.destination)
   oscillator.onended = () => {
     void context.close()
   }
   oscillator.start()
-  oscillator.stop(context.currentTime + PREVIEW_DURATION_S)
+  oscillator.stop(context.currentTime + duration)
   return true
+}
+
+// A tone so players can check their volume.
+export function playPreviewTone(volume: number): boolean {
+  return playTone({ frequency: 440, duration: 0.4, volume })
+}
+
+export function playPopSound(volume: number): boolean {
+  return playTone({ frequency: 660, duration: 0.12, volume, type: 'triangle' })
+}
+
+// A low, soft tone for a wrong balloon. It is meant to guide, not to punish.
+export function playMistakeSound(volume: number): boolean {
+  return playTone({ frequency: 220, duration: 0.2, volume: volume * 0.6, type: 'sine' })
 }
