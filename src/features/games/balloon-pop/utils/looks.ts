@@ -43,6 +43,7 @@ export function createBalloonLooks(
     text: palette.white,
     textOutline: palette.black,
     highlight: palette.ink,
+    stage: palette.stage,
     fontFamily: palette.fontFamily,
   }
 }

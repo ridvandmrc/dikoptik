@@ -16,7 +16,7 @@ export function useBalloonEngine(
   useEffect(() => {
     const container = containerRef.current
     if (!container) return undefined
-    const engine = createBalloonEngine(container, (id) => latestPress.current(id))
+    const engine = createBalloonEngine(container, latestView.current.looks.stage, (id) => latestPress.current(id))
     engine.update(latestView.current)
     engineRef.current = engine
     return () => {

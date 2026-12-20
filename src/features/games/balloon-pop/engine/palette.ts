@@ -11,6 +11,7 @@ export interface GamePalette {
   white: number
   // Text color of the current theme: the focus ring uses it, so it shows on a light and on a dark stage.
   ink: number
+  stage: number
   black: number
   fontFamily: string
 }
@@ -35,6 +36,7 @@ export function readGamePalette(): GamePalette {
     orange: readColor(styles, '--game-orange'),
     white: readColor(styles, '--game-white'),
     ink: readColor(styles, '--color-text-primary'),
+    stage: readColor(styles, '--color-game-stage'),
     black: readColor(styles, '--game-black'),
     fontFamily: styles.getPropertyValue('--font-family-base').trim(),
   }

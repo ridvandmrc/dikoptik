@@ -1,23 +1,14 @@
 import Phaser from 'phaser'
 import { layoutBalloons, type BalloonSlot } from '../logic/layout'
 import type { BalloonSpec } from '../logic/types'
+import { ART_HEIGHT, ART_WIDTH, BODY_CENTER_X, BODY_CENTER_Y, BODY_RADIUS, BODY_WIDTH, drawBalloon } from './balloonArt'
 import type { BalloonLooks, BalloonView, EyeLook } from './types'
 
 const TEXTURE_KEY = 'balloon'
 const SPARK_KEY = 'spark'
-const TEXTURE_WIDTH = 256
-const TEXTURE_HEIGHT = 300
-// The ellipse inside the texture: its center, size, and the knot below it.
-const CENTER_X = 128
-const CENTER_Y = 130
-const ELLIPSE_WIDTH = 200
-const ELLIPSE_HEIGHT = 240
-const TEXTURE_RADIUS = ELLIPSE_HEIGHT / 2
 const SPARK_SIZE = 16
-// Light shades from the rim (dark) to the middle (white). Tinting multiplies them, so the balloon keeps its hue.
-const SHADES = [0.55, 0.64, 0.73, 0.82, 0.9, 0.96, 1]
-const SHADE_STEP = 0.055
-const SHADE_SHIFT = 3
+// The balloon drawing is redrawn at the size it is shown at. It is only redrawn when that size changes a lot.
+const TEXTURE_REDRAW_TOLERANCE = 0.12
 
 // The label is sized in texture units: the whole balloon body is scaled to the balloon's radius.
 const LABEL_FONT_UNITS = 104
@@ -70,11 +61,6 @@ function toCss(color: number): string {
   return `#${color.toString(16).padStart(6, '0')}`
 }
 
-function gray(value: number): number {
-  const channel = Math.round(255 * value)
-  return (channel << 16) | (channel << 8) | channel
-}
-
 // Draws the balloons and reports taps. It holds no game rules: React owns the state and sends views.
 export class BalloonScene extends Phaser.Scene {
   private readonly sprites = new Map<string, BalloonSprite>()
@@ -82,6 +68,7 @@ export class BalloonScene extends Phaser.Scene {
   private ring: Phaser.GameObjects.Graphics | null = null
   private view: BalloonView | null = null
   private layoutKey = ''
+  private artScale = 1
   private lastPulseSeq = 0
   private celebrated = false
   private ready = false
@@ -110,36 +97,27 @@ export class BalloonScene extends Phaser.Scene {
 
   private createTextures(): void {
     const art = this.make.graphics({}, false)
-
-    // Body: a shaded ellipse, darker at the rim and lighter toward the upper left, like a lit balloon.
-    SHADES.forEach((shade, step) => {
-      art.fillStyle(gray(shade), 1)
-      const shrink = 1 - step * SHADE_STEP
-      art.fillEllipse(
-        CENTER_X - step * SHADE_SHIFT,
-        CENTER_Y - step * SHADE_SHIFT,
-        ELLIPSE_WIDTH * shrink,
-        ELLIPSE_HEIGHT * shrink,
-      )
-    })
-    // Knot and a short curly string.
-    const knotTop = CENTER_Y + TEXTURE_RADIUS - 4
-    art.fillStyle(gray(0.7), 1)
-    art.fillTriangle(CENTER_X, knotTop, CENTER_X - 14, knotTop + 22, CENTER_X + 14, knotTop + 22)
-    art.lineStyle(3, gray(0.85), 1)
-    art.beginPath()
-    art.moveTo(CENTER_X, knotTop + 22)
-    art.lineTo(CENTER_X + 6, knotTop + 30)
-    art.lineTo(CENTER_X - 5, knotTop + 38)
-    art.lineTo(CENTER_X + 4, knotTop + 44)
-    art.strokePath()
-    art.generateTexture(TEXTURE_KEY, TEXTURE_WIDTH, TEXTURE_HEIGHT)
-    art.clear()
-
     art.fillStyle(0xffffff, 1)
     art.fillCircle(SPARK_SIZE / 2, SPARK_SIZE / 2, SPARK_SIZE / 2)
     art.generateTexture(SPARK_KEY, SPARK_SIZE, SPARK_SIZE)
     art.destroy()
+    this.textures.createCanvas(TEXTURE_KEY, ART_WIDTH, ART_HEIGHT)
+    this.drawArt(1)
+  }
+
+  // Draws the balloon at `pixelsPerUnit` device pixels for every unit of the drawing.
+  private drawArt(pixelsPerUnit: number): void {
+    const texture = this.textures.get(TEXTURE_KEY) as Phaser.Textures.CanvasTexture
+    texture.setSize(Math.ceil(ART_WIDTH * pixelsPerUnit), Math.ceil(ART_HEIGHT * pixelsPerUnit))
+    drawBalloon(texture.getCanvas(), pixelsPerUnit)
+    texture.refresh()
+    this.artScale = pixelsPerUnit
+    this.sprites.forEach((sprite) => sprite.image.setTexture(TEXTURE_KEY))
+  }
+
+  // Keeps the artwork at the size it is shown at, so it is sharp on small and big screens alike.
+  private fitArt(pixelsPerUnit: number): void {
+    if (Math.abs(pixelsPerUnit / this.artScale - 1) > TEXTURE_REDRAW_TOLERANCE) this.drawArt(pixelsPerUnit)
   }
 
   private render(view: BalloonView): void {
@@ -167,7 +145,7 @@ export class BalloonScene extends Phaser.Scene {
 
   private createSprite(spec: BalloonSpec, slotIndex: number, view: BalloonView): BalloonSprite {
     const image = this.add.image(0, 0, TEXTURE_KEY)
-    image.setOrigin(CENTER_X / TEXTURE_WIDTH, CENTER_Y / TEXTURE_HEIGHT)
+    image.setOrigin(BODY_CENTER_X / ART_WIDTH, BODY_CENTER_Y / ART_HEIGHT)
     image.setInteractive({ useHandCursor: true })
 
     const label =
@@ -363,11 +341,14 @@ export class BalloonScene extends Phaser.Scene {
     if (!view || !this.ready) return
     const { width, height } = this.scale
     this.slots = layoutBalloons({ count: view.balloons.length, width, height, seed: view.layoutSeed })
+    const pixelsPerUnit = (this.slots[0]?.radius ?? BODY_RADIUS) / BODY_RADIUS
+    this.fitArt(pixelsPerUnit)
     this.sprites.forEach((sprite) => {
       const slot = this.slots[sprite.slotIndex]
       if (!slot) return
       sprite.container.setPosition(slot.x, slot.y)
-      sprite.body.setScale(slot.radius / TEXTURE_RADIUS)
+      sprite.body.setScale(slot.radius / BODY_RADIUS)
+      sprite.image.setScale(1 / this.artScale)
     })
     this.drawRing(view)
   }
@@ -384,7 +365,7 @@ export class BalloonScene extends Phaser.Scene {
     ring.strokeEllipse(
       slot.x,
       slot.y,
-      ELLIPSE_WIDTH * (slot.radius / TEXTURE_RADIUS) * RING_GROWTH,
+      BODY_WIDTH * (slot.radius / BODY_RADIUS) * RING_GROWTH,
       2 * slot.radius * RING_GROWTH,
     )
   }

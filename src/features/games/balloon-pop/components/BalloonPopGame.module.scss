@@ -14,7 +14,10 @@
   // Taps go to the game; the browser must not zoom or scroll on them.
   touch-action: manipulation;
 
+  // The canvas is laid over the host, so its own size never changes the host's size.
   canvas {
+    position: absolute;
+    inset: 0;
     display: block;
   }
 }

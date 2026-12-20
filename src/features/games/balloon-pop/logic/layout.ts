@@ -21,18 +21,24 @@ const BOX_HEIGHT_IN_RADII = 2.5
 const CENTER_OFFSET_IN_RADII = 0.17
 // Small balloons: the player sees the whole play area at once.
 const MAX_RADIUS_RATIO = 0.115
+const NEAR_BEST_RADIUS = 0.9
 const JITTER = 0.8
 // Free space around the play area, so the focus ring and the pop animation are never cut off at the edges.
 const EDGE_PADDING_RATIO = 0.04
 
+// Picks the grid with the biggest balloons. Among grids that are almost as good, the one with the fewest
+// empty cells wins, so the play area has as few gaps as possible.
 function pickGrid(count: number, width: number, height: number) {
-  let best = { columns: 1, rows: count, radius: 0 }
-  for (let columns = 1; columns <= count; columns += 1) {
+  const options = Array.from({ length: count }, (_, index) => {
+    const columns = index + 1
     const rows = Math.ceil(count / columns)
     const radius = Math.min(width / columns / BOX_WIDTH_IN_RADII, height / rows / BOX_HEIGHT_IN_RADII)
-    if (radius > best.radius) best = { columns, rows, radius }
-  }
-  return best
+    return { columns, rows, radius, empty: columns * rows - count }
+  })
+  const biggest = Math.max(...options.map((option) => option.radius))
+  return options
+    .filter((option) => option.radius >= biggest * NEAR_BEST_RADIUS)
+    .reduce((best, option) => (option.empty < best.empty ? option : best))
 }
 
 // Places balloons on a jittered grid that fits the current play area. The result only depends on the inputs,

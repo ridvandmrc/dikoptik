@@ -50,10 +50,10 @@
   --size-range-track: 0.5rem;
   --size-stimulus: clamp(4rem, 20vw, 8rem);
   --size-stage-min: 14rem;
-  // Space taken by everything above the game stage (header, title, instructions, toolbar, spacing).
-  // The stage uses the rest of the screen, so the whole game fits without scrolling.
-  --size-game-chrome: 25rem;
-  --size-stage-game: clamp(12rem, calc(100dvh - var(--size-game-chrome)), 15rem);
+  // Space taken by everything around the game stage (header, title, instructions, toolbar and the buttons below).
+  // The stage uses the rest of the screen, so the whole page fits without scrolling.
+  --size-game-chrome: 30rem;
+  --size-stage-game: clamp(14rem, calc(100dvh - var(--size-game-chrome)), 40rem);
   --size-stripe-1: 1.5rem;
   --size-stripe-2: 2rem;
   --size-stripe-3: 3rem;
@@ -125,7 +125,7 @@
 
 @include up(tablet) {
   :root {
-    --size-game-chrome: 19rem;
+    --size-game-chrome: 26rem;
   }
 }
 

@@ -13,6 +13,8 @@ export interface BalloonLooks {
   text: number
   textOutline: number
   highlight: number
+  // The background of the play area, from the theme.
+  stage: number
   fontFamily: string
 }
 
