@@ -1,0 +1,3 @@
+# @parcel/watcher is only used by sass in watch mode, so the build does not need its install script.
+allowBuilds:
+  '@parcel/watcher': false
