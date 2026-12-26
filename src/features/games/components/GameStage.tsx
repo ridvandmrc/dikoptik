@@ -1,5 +1,6 @@
-import { Eye, EyeOff, Maximize, Minimize } from 'lucide-react'
+import { Maximize, Minimize } from 'lucide-react'
 import { Suspense } from 'react'
+import { ReadingBars } from '../../../components/accessibility/ReadingBars'
 import { Alert } from '../../../components/common/Alert'
 import { Button } from '../../../components/common/Button'
 import { ButtonLink } from '../../../components/common/ButtonLink'
@@ -17,14 +18,10 @@ import type { Game } from '../types/game'
 import { ViewSettingsPanel } from './ViewSettingsPanel'
 import styles from './GameStage.module.scss'
 
-// The game screen: the only place where the reading bars appear and can be switched on or off.
 // Games without gameplay yet show the shapes each eye will see.
 export function GameStage({ game }: { game: Game }) {
   const { t } = useTranslation()
   const calibrated = useGlassesStore((state) => state.calibrated)
-  const filterPair = useGlassesStore((state) => state.filterPair)
-  const bars = useGlassesStore((state) => state.bars)
-  const setBars = useGlassesStore((state) => state.setBars)
   const fullscreen = useFullscreen<HTMLDivElement>()
   const GameScreen = GAME_SCREENS[game.id]
   useAutoAdjust()
@@ -33,42 +30,37 @@ export function GameStage({ game }: { game: Game }) {
     <div className={styles.stage}>
       {game.instructionsKey && <p className={styles.instructions}>{t(game.instructionsKey)}</p>}
       <div ref={fullscreen.ref} className={styles.viewport} data-mode={fullscreen.mode}>
-        <div className={styles.toolbar}>
-          <Button
-            variant={bars.enabled ? 'primary' : 'secondary'}
-            aria-pressed={bars.enabled}
-            onClick={() => setBars({ enabled: !bars.enabled })}
-          >
-            <Icon icon={bars.enabled ? Eye : EyeOff} size="sm" />
-            {t('gamePlay.bars.toggle')}
-            <span aria-hidden="true">{t(bars.enabled ? 'common.on' : 'common.off')}</span>
-          </Button>
+        <div className={styles.screen}>
+          <StagePanel tone={GameScreen ? 'theme' : 'dark'} fill={Boolean(GameScreen)}>
+            {GameScreen ? (
+              <Suspense
+                fallback={
+                  <div className={styles.loading}>
+                    <LoadingState />
+                  </div>
+                }
+              >
+                <GameScreen />
+              </Suspense>
+            ) : (
+              <EyeShapes />
+            )}
+          </StagePanel>
           {GameScreen && (
-            <Button variant="secondary" aria-pressed={fullscreen.isActive} onClick={fullscreen.toggle}>
+            <Button
+              variant="secondary"
+              className={styles.fullscreen}
+              aria-label={t('gamePlay.fullscreen')}
+              aria-pressed={fullscreen.isActive}
+              title={t('gamePlay.fullscreen')}
+              onClick={fullscreen.toggle}
+            >
               <Icon icon={fullscreen.isActive ? Minimize : Maximize} size="sm" />
-              {t('gamePlay.fullscreen')}
             </Button>
           )}
         </div>
-        <StagePanel
-          tone={GameScreen ? 'theme' : 'dark'}
-          fill={Boolean(GameScreen)}
-          bars={bars.enabled ? { pair: filterPair, width: bars.width, opacity: bars.opacity } : null}
-        >
-          {GameScreen ? (
-            <Suspense
-              fallback={
-                <div className={styles.loading}>
-                  <LoadingState />
-                </div>
-              }
-            >
-              <GameScreen />
-            </Suspense>
-          ) : (
-            <EyeShapes />
-          )}
-        </StagePanel>
+        {/* The browser's full screen shows only this element, so the page-wide bars are repeated inside it. */}
+        {fullscreen.mode === 'native' && <ReadingBars />}
       </div>
       {!calibrated && (
         <Alert tone="warning" title={t('gamePlay.notCalibrated.title')}>

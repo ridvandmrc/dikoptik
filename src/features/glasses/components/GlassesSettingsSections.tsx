@@ -11,7 +11,6 @@ import { SettingsSection } from '../../settings/components/SettingsSection'
 import { AutoAdjustControls } from './AutoAdjustControls'
 import { EyeBalanceControls } from './EyeBalanceControls'
 import { EyeShapes } from './EyeShapes'
-import { ReadingBarsControls } from './ReadingBarsControls'
 import { StagePanel } from './StagePanel'
 
 export function CalibrationSection() {
@@ -76,21 +75,6 @@ export function EyeBalanceSection() {
         <EyeShapes />
       </StagePanel>
       <AutoAdjustControls />
-    </SettingsSection>
-  )
-}
-
-export function ReadingBarsSection() {
-  const { t } = useTranslation()
-  const filterPair = useGlassesStore((state) => state.filterPair)
-  const bars = useGlassesStore((state) => state.bars)
-
-  return (
-    <SettingsSection title={t('glasses.bars.title')} description={t('glasses.bars.description')}>
-      <ReadingBarsControls />
-      <StagePanel bars={{ pair: filterPair, width: bars.width, opacity: bars.opacity }}>
-        <EyeShapes />
-      </StagePanel>
     </SettingsSection>
   )
 }

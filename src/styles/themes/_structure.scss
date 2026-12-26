@@ -50,9 +50,9 @@
   --size-range-track: 0.5rem;
   --size-stimulus: clamp(4rem, 20vw, 8rem);
   --size-stage-min: 14rem;
-  // Space taken by everything around the game stage (header, title, instructions, toolbar and the buttons below).
+  // Space taken by everything around the game stage (header, title, instructions and the buttons below).
   // The stage uses the rest of the screen, so the whole page fits without scrolling.
-  --size-game-chrome: 30rem;
+  --size-game-chrome: 26.5rem;
   --size-stage-game: clamp(14rem, calc(100dvh - var(--size-game-chrome)), 40rem);
   --size-stripe-1: 1.5rem;
   --size-stripe-2: 2rem;
@@ -111,7 +111,7 @@
   // Layering (modal dialogs use the browser top layer)
   --z-header: 100;
   --z-dropdown: 200;
-  --z-reading-bars: 1;
+  --z-reading-bars: 600;
   --z-game-ui: 2;
   --z-immersive: 500;
   --z-skip-link: 400;
@@ -125,7 +125,7 @@
 
 @include up(tablet) {
   :root {
-    --size-game-chrome: 26rem;
+    --size-game-chrome: 22.5rem;
   }
 }
 

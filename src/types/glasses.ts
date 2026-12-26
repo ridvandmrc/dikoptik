@@ -40,7 +40,6 @@ export interface GlassesSettings {
   redLens: EyeSide
   calibrated: boolean
   eyes: Record<EyeSide, EyeSettings>
-  bars: ReadingBarsSettings
   autoAdjust: AutoAdjustSettings
 }
 
@@ -52,6 +51,5 @@ export const DEFAULT_GLASSES_SETTINGS: GlassesSettings = {
     left: { brightness: MAX_LEVEL, contrast: MAX_LEVEL },
     right: { brightness: MAX_LEVEL, contrast: MAX_LEVEL },
   },
-  bars: { enabled: true, width: 3, opacity: 4 },
   autoAdjust: { enabled: false, strongerEye: 'right', intervalMinutes: 5 },
 }

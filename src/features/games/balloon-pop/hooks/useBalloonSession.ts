@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react'
 import { useTranslation } from '../../../../hooks/useTranslation'
 import { playMistakeSound, playPopSound } from '../../../../services/audio'
 import { useAnnouncerStore } from '../../../../store/announcerStore'
-import { useSettingsStore } from '../../../../store/settingsStore'
 import { getNextTarget, popBalloon, startRound, type RulesState } from '../logic/balloonRules'
 
 export type PressSource = 'pointer' | 'keyboard'
@@ -18,8 +17,6 @@ interface Session {
 export function useBalloonSession() {
   const { t } = useTranslation()
   const announce = useAnnouncerStore((state) => state.announce)
-  const soundEffects = useSettingsStore((state) => state.soundEffects)
-  const masterVolume = useSettingsStore((state) => state.masterVolume)
   const [session, setSession] = useState<Session>({ rules: startRound(0), pulse: null, focusRequest: null })
 
   const press = useCallback(
@@ -31,7 +28,7 @@ export function useBalloonSession() {
       const focusRequest = source === 'keyboard' && next ? { id: next.id, seq } : session.focusRequest
 
       if (outcome === 'wrong-order' || outcome === 'distractor') {
-        if (soundEffects) playMistakeSound(masterVolume)
+        playMistakeSound()
         announce(
           outcome === 'wrong-order'
             ? t('balloonPop.feedback.wrongOrder', { value: next?.value ?? 0 })
@@ -41,7 +38,7 @@ export function useBalloonSession() {
         return
       }
 
-      if (soundEffects) playPopSound(masterVolume)
+      playPopSound()
       announce(
         outcome === 'round-complete'
           ? t('balloonPop.feedback.complete', { count: state.mistakes })
@@ -49,7 +46,7 @@ export function useBalloonSession() {
       )
       setSession({ rules: state, pulse: session.pulse, focusRequest })
     },
-    [session, soundEffects, masterVolume, announce, t],
+    [session, announce, t],
   )
 
   const playAgain = useCallback(() => {

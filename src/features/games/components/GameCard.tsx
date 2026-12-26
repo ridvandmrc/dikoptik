@@ -1,6 +1,5 @@
 import { Play } from 'lucide-react'
 import { useId } from 'react'
-import { SpeakButton } from '../../../components/accessibility/SpeakButton'
 import { getGamePath } from '../../../app/routes/paths'
 import { ButtonLink } from '../../../components/common/ButtonLink'
 import { Icon } from '../../../components/common/Icon'
@@ -29,7 +28,6 @@ export function GameCard({ game }: GameCardProps) {
       <p>{summary}</p>
       <DifficultyLevel difficulty={game.difficulty} />
       <div className={styles.actions}>
-        <SpeakButton text={`${title}. ${summary}`} />
         <ButtonLink to={getGamePath(game.id)}>
           <Icon icon={Play} size="sm" />
           {t('games.play')}

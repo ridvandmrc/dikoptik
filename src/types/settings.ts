@@ -1,3 +1,5 @@
+import type { ReadingBarsSettings } from './glasses'
+
 export const LANGUAGES = ['en', 'tr'] as const
 export const THEMES = ['light', 'dark', 'red-green'] as const
 export const FONT_SIZES = ['default', 'large', 'larger', 'largest'] as const
@@ -18,7 +20,5 @@ export interface Settings {
   lineSpacing: LineSpacing
   fontFamily: FontFamily
   reduceMotion: boolean
-  spokenGuidance: boolean
-  masterVolume: number
-  soundEffects: boolean
+  readingBars: ReadingBarsSettings
 }

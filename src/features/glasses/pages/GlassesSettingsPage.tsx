@@ -9,7 +9,6 @@ import {
   CalibrationSection,
   EyeBalanceSection,
   GlassesSection,
-  ReadingBarsSection,
 } from '../components/GlassesSettingsSections'
 import styles from './GlassesSettingsPage.module.scss'
 
@@ -30,7 +29,6 @@ export function GlassesSettingsPage() {
       <CalibrationSection />
       <GlassesSection />
       <EyeBalanceSection />
-      <ReadingBarsSection />
       <div className={styles.footer}>
         <Button variant="secondary" onClick={handleReset}>
           <Icon icon={RotateCcw} size="sm" />

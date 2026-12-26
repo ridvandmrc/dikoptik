@@ -30,10 +30,21 @@
   }
 }
 
-.toolbar {
+.screen {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
+  flex: 1;
+  flex-direction: column;
+}
+
+// Sits in the top corner of the play area, so it takes no height away from the game.
+.screen .fullscreen {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  z-index: var(--z-game-ui);
+  width: var(--size-control-height);
+  padding: 0;
 }
 
 .alertAction {

@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Announcer } from '../../components/accessibility/Announcer'
+import { ReadingBars } from '../../components/accessibility/ReadingBars'
 import { useSettingsStore } from '../../store/settingsStore'
 import { applyPreferences } from '../../utils/applyPreferences'
 
@@ -23,6 +24,7 @@ export function PreferencesProvider({ children }: PreferencesProviderProps) {
   return (
     <>
       {children}
+      <ReadingBars />
       <Announcer />
     </>
   )

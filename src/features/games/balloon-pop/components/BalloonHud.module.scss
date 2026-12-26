@@ -8,10 +8,13 @@
   justify-content: space-between;
   gap: var(--space-xs);
   padding: var(--space-xs) var(--space-sm);
+  // Room for the full screen button in the top corner of the stage.
+  padding-inline-end: calc(var(--size-control-height) + var(--space-md));
   color: var(--color-text-primary);
 
   @include up(tablet) {
-    padding: var(--space-sm) var(--space-md);
+    padding-block: var(--space-sm);
+    padding-inline-start: var(--space-md);
   }
 }
 

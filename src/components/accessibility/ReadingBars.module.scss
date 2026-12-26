@@ -4,7 +4,7 @@
   --bar-first-tint: color-mix(in srgb, var(--bar-first) var(--bar-strength), transparent);
   --bar-second-tint: color-mix(in srgb, var(--bar-second) var(--bar-strength), transparent);
 
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: var(--z-reading-bars);
   pointer-events: none;

@@ -9,19 +9,22 @@ import {
   THEMES,
   type Settings,
 } from '../types/settings'
+import { BAR_WIDTHS, LEVELS, type ReadingBarsSettings } from '../types/glasses'
 import { getDefaultSettings } from '../utils/environment'
-import { isOneOf, isRecord } from '../utils/guards'
+import { isOneOf, isOneOfNumbers, isRecord } from '../utils/guards'
 
 interface SettingsState extends Settings {
   update: (patch: Partial<Settings>) => void
   reset: () => void
 }
 
-const MIN_VOLUME = 0
-const MAX_VOLUME = 100
-
-function isVolume(value: unknown): value is number {
-  return typeof value === 'number' && value >= MIN_VOLUME && value <= MAX_VOLUME
+function sanitizeReadingBars(value: unknown, fallback: ReadingBarsSettings): ReadingBarsSettings {
+  if (!isRecord(value)) return fallback
+  return {
+    enabled: typeof value.enabled === 'boolean' ? value.enabled : fallback.enabled,
+    width: isOneOfNumbers(BAR_WIDTHS, value.width) ? value.width : fallback.width,
+    opacity: isOneOfNumbers(LEVELS, value.opacity) ? value.opacity : fallback.opacity,
+  }
 }
 
 // Persisted settings are untrusted input: keep only values that are valid.
@@ -35,9 +38,9 @@ export function sanitizeSettings(persisted: unknown): Partial<Settings> {
   if (isOneOf(FONT_FAMILIES, persisted.fontFamily)) clean.fontFamily = persisted.fontFamily
   if (typeof persisted.highContrast === 'boolean') clean.highContrast = persisted.highContrast
   if (typeof persisted.reduceMotion === 'boolean') clean.reduceMotion = persisted.reduceMotion
-  if (typeof persisted.spokenGuidance === 'boolean') clean.spokenGuidance = persisted.spokenGuidance
-  if (typeof persisted.soundEffects === 'boolean') clean.soundEffects = persisted.soundEffects
-  if (isVolume(persisted.masterVolume)) clean.masterVolume = persisted.masterVolume
+  if (isRecord(persisted.readingBars)) {
+    clean.readingBars = sanitizeReadingBars(persisted.readingBars, getDefaultSettings().readingBars)
+  }
   return clean
 }
 

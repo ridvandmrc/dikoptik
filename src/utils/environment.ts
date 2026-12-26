@@ -22,8 +22,6 @@ export function getDefaultSettings(): Settings {
     lineSpacing: 'normal',
     fontFamily: 'system',
     reduceMotion: matches('(prefers-reduced-motion: reduce)'),
-    spokenGuidance: false,
-    masterVolume: 80,
-    soundEffects: true,
+    readingBars: { enabled: false, width: 3, opacity: 4 },
   }
 }

@@ -6,10 +6,9 @@ import { useTranslation } from '../../../hooks/useTranslation'
 import { translate } from '../../../i18n/translate'
 import { useAnnouncerStore } from '../../../store/announcerStore'
 import { useSettingsStore } from '../../../store/settingsStore'
-import { AudioSettings } from '../components/AudioSettings'
 import { LanguageSettings } from '../components/LanguageSettings'
 import { MotionSettings } from '../components/MotionSettings'
-import { ScreenReaderSettings } from '../components/ScreenReaderSettings'
+import { ReadingBarsSettings } from '../components/ReadingBarsSettings'
 import { TextSettings } from '../components/TextSettings'
 import { VisualSettings } from '../components/VisualSettings'
 import styles from './AccessibilitySettingsPage.module.scss'
@@ -29,11 +28,10 @@ export function AccessibilitySettingsPage() {
     <div className={styles.page}>
       <PageHeading title={t('settings.title')} subtitle={t('settings.subtitle')} />
       <p className={styles.saved}>{t('settings.autoSaved')}</p>
-      <ScreenReaderSettings />
       <TextSettings />
       <VisualSettings />
+      <ReadingBarsSettings />
       <MotionSettings />
-      <AudioSettings />
       <LanguageSettings />
       <div className={styles.footer}>
         <Button variant="secondary" onClick={handleReset}>
