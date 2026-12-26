@@ -1,4 +1,4 @@
-import { Balloon, Car, CircleDot, Puzzle, Search } from 'lucide-react'
+import { Apple, Balloon, Car, CircleDot, Puzzle, Search, Waypoints } from 'lucide-react'
 import type { Game } from '../types/game'
 
 // Entries marked coming-soon have no gameplay yet. Thumbnails are placeholder icons.
@@ -43,6 +43,28 @@ export const GAMES: readonly Game[] = [
     summaryKey: 'games.objectHunt.summary',
     instructionsKey: 'objectHunt.instructions',
     thumbnailIcon: Search,
+    thumbnailTone: 'secondary',
+    difficulty: 'medium',
+    status: 'available',
+  },
+  {
+    id: 'color-sort',
+    categoryId: 'visual',
+    titleKey: 'games.colorSort.title',
+    summaryKey: 'games.colorSort.summary',
+    instructionsKey: 'colorSort.instructions',
+    thumbnailIcon: Apple,
+    thumbnailTone: 'primary',
+    difficulty: 'easy',
+    status: 'available',
+  },
+  {
+    id: 'pipe-line',
+    categoryId: 'visual',
+    titleKey: 'games.pipeLine.title',
+    summaryKey: 'games.pipeLine.summary',
+    instructionsKey: 'pipeLine.instructions',
+    thumbnailIcon: Waypoints,
     thumbnailTone: 'secondary',
     difficulty: 'medium',
     status: 'available',

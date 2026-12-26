@@ -1,0 +1,131 @@
+@use 'abstracts' as *;
+
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
+.info {
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+}
+
+.boardHost {
+  position: relative;
+  flex: 1;
+  min-height: var(--size-board-min);
+  margin: var(--space-xs);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 35%, var(--game-night), var(--game-black));
+}
+
+.board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.paint {
+  @include eye-levels;
+
+  @each $color in red, blue, green {
+    &[data-color='#{$color}'] {
+      @include eye-color(var(--game-#{$color}));
+    }
+  }
+}
+
+.dot {
+  fill: var(--game-white);
+  opacity: var(--opacity-decoration);
+}
+
+.ghost {
+  opacity: var(--opacity-ghost);
+}
+
+.marker {
+  fill: none;
+  stroke: var(--game-white);
+  stroke-width: var(--border-width-control);
+  stroke-dasharray: var(--space-xs);
+}
+
+.placed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: snap calc(var(--motion-duration-base) * 1.4) var(--motion-easing);
+}
+
+.flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--space-sm);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: flow calc(var(--motion-duration-base) * 10) linear both;
+}
+
+.flying {
+  pointer-events: none;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, var(--size-game-control)));
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
+}
+
+.piece {
+  @include touch-target;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xs);
+  border: var(--border-width-control) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--game-night);
+  color: var(--game-white);
+  font-weight: var(--font-weight-bold);
+  cursor: grab;
+  // Dragging a piece must not scroll the page.
+  touch-action: none;
+
+  svg {
+    width: 100%;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-ghost);
+    cursor: default;
+  }
+}
+
+@keyframes snap {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

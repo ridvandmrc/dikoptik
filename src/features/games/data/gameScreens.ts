@@ -7,4 +7,6 @@ export const GAME_SCREENS: Readonly<Partial<Record<string, LazyExoticComponent<C
   'car-dodge': lazy(() => import('../car-dodge/components/CarDodgeGame')),
   'ring-stack': lazy(() => import('../ring-stack/components/RingStackGame')),
   'object-hunt': lazy(() => import('../object-hunt/components/ObjectHuntGame')),
+  'color-sort': lazy(() => import('../color-sort/components/ColorSortGame')),
+  'pipe-line': lazy(() => import('../pipe-line/components/PipeLineGame')),
 }
