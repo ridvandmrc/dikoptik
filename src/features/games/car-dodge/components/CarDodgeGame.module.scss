@@ -1,0 +1,104 @@
+@use 'abstracts' as *;
+
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.roadHost {
+  position: relative;
+  flex: 1;
+  min-height: var(--size-board-min);
+  background: var(--game-grass);
+}
+
+// Laid over its host, so the drawing scales to the space and never stretches the page.
+.road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.asphalt {
+  fill: var(--game-asphalt);
+}
+
+.marking {
+  stroke: var(--game-road-edge);
+}
+
+.tree {
+  fill: var(--game-tree);
+}
+
+.car {
+  @include eye-levels;
+
+  @each $color in red, blue, green, yellow {
+    &[data-color='#{$color}'] {
+      @include eye-color(var(--game-#{$color}));
+    }
+  }
+}
+
+.flame {
+  fill: var(--game-orange);
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: flicker var(--motion-duration-fast) linear infinite alternate;
+}
+
+.burst {
+  fill: var(--game-orange);
+  stroke: var(--game-yellow);
+  stroke-width: var(--space-2xs);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: burst calc(var(--motion-duration-base) * 2) var(--motion-easing) both;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+
+  button {
+    min-height: var(--size-game-control);
+    padding-inline: var(--space-md);
+  }
+}
+
+// Both arrows stay together in the bottom end corner, under one thumb.
+.arrows {
+  display: flex;
+  gap: var(--space-xs);
+  margin-inline-start: auto;
+
+  button {
+    min-width: var(--size-game-control);
+  }
+}
+
+@keyframes flicker {
+  to {
+    transform: scaleY(0.5);
+  }
+}
+
+@keyframes burst {
+  from {
+    transform: scale(0.1) rotate(-60deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}

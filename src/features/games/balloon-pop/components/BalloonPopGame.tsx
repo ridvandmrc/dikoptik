@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { useTranslation } from '../../../../hooks/useTranslation'
 import { useGlassesStore } from '../../../../store/glassesStore'
 import { useSettingsStore } from '../../../../store/settingsStore'
 import { getEyeColors } from '../../../../utils/levels'
@@ -10,12 +11,13 @@ import { getNextTarget } from '../logic/balloonRules'
 import { getLayoutSeed } from '../logic/round'
 import { createBalloonLooks } from '../utils/looks'
 import { BalloonA11yList } from './BalloonA11yList'
-import { BalloonHud } from './BalloonHud'
-import { RoundComplete } from './RoundComplete'
+import { GameHud } from '../../components/GameHud'
+import { GameResult } from '../../components/GameResult'
 import styles from './BalloonPopGame.module.scss'
 
 // Loaded lazily (default export), so the game engine is not part of the main bundle.
 export default function BalloonPopGame() {
+  const { t } = useTranslation()
   const { rules, pulse, focusRequest, press, playAgain } = useBalloonSession()
   const [highlightId, setHighlightId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -47,7 +49,10 @@ export default function BalloonPopGame() {
 
   return (
     <div className={styles.game}>
-      <BalloonHud nextValue={next?.value ?? null} mistakes={rules.mistakes} />
+      <GameHud
+        goal={next ? t('balloonPop.hud.next', { value: next.value ?? 0 }) : null}
+        status={t('balloonPop.hud.mistakes', { count: rules.mistakes })}
+      />
       <div ref={containerRef} className={styles.canvasHost} />
       {next && (
         <BalloonA11yList
@@ -60,7 +65,12 @@ export default function BalloonPopGame() {
         />
       )}
       {!next && (
-        <RoundComplete mistakes={rules.mistakes} onReplay={playAgain} />
+        <GameResult
+          title={t('balloonPop.complete.title')}
+          message={t('balloonPop.hud.mistakes', { count: rules.mistakes })}
+          actionLabel={t('balloonPop.complete.replay')}
+          onAction={playAgain}
+        />
       )}
     </div>
   )

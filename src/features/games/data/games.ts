@@ -1,7 +1,7 @@
-import { Balloon, Puzzle } from 'lucide-react'
+import { Balloon, Car, CircleDot, Puzzle, Search } from 'lucide-react'
 import type { Game } from '../types/game'
 
-// Placeholder catalog: these entries have no gameplay yet. Thumbnails are placeholder icons.
+// Entries marked coming-soon have no gameplay yet. Thumbnails are placeholder icons.
 export const GAMES: readonly Game[] = [
   {
     id: 'balloon-pop',
@@ -12,6 +12,39 @@ export const GAMES: readonly Game[] = [
     thumbnailIcon: Balloon,
     thumbnailTone: 'primary',
     difficulty: 'easy',
+    status: 'available',
+  },
+  {
+    id: 'car-dodge',
+    categoryId: 'visual',
+    titleKey: 'games.carDodge.title',
+    summaryKey: 'games.carDodge.summary',
+    instructionsKey: 'carDodge.instructions',
+    thumbnailIcon: Car,
+    thumbnailTone: 'secondary',
+    difficulty: 'medium',
+    status: 'available',
+  },
+  {
+    id: 'ring-stack',
+    categoryId: 'visual',
+    titleKey: 'games.ringStack.title',
+    summaryKey: 'games.ringStack.summary',
+    instructionsKey: 'ringStack.instructions',
+    thumbnailIcon: CircleDot,
+    thumbnailTone: 'primary',
+    difficulty: 'easy',
+    status: 'available',
+  },
+  {
+    id: 'object-hunt',
+    categoryId: 'visual',
+    titleKey: 'games.objectHunt.title',
+    summaryKey: 'games.objectHunt.summary',
+    instructionsKey: 'objectHunt.instructions',
+    thumbnailIcon: Search,
+    thumbnailTone: 'secondary',
+    difficulty: 'medium',
     status: 'available',
   },
   {

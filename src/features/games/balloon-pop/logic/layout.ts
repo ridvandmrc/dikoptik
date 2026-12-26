@@ -1,4 +1,4 @@
-import { createRandom, shuffle } from './random'
+import { createRandom, shuffle } from '../../../../utils/random'
 
 export interface BalloonSlot {
   x: number

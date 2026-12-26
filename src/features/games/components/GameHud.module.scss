@@ -4,6 +4,7 @@
   position: relative;
   z-index: var(--z-game-ui);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs);
@@ -33,7 +34,6 @@
   border-radius: var(--radius-pill);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  white-space: nowrap;
   animation: next-pop var(--motion-duration-base) var(--motion-easing);
 }
 

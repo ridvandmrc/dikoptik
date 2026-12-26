@@ -50,6 +50,11 @@
   --size-range-track: 0.5rem;
   --size-stimulus: clamp(4rem, 20vw, 8rem);
   --size-stage-min: 14rem;
+  --size-board-min: 26rem;
+  --size-play-column: 10rem;
+  --size-game-control: 4rem;
+  --size-cell-icon: clamp(1.75rem, 6vw, 2.75rem);
+  --rotate-tilt: 18deg;
   // Space taken by everything around the game stage (header, title, instructions and the buttons below).
   // The stage uses the rest of the screen, so the whole page fits without scrolling.
   --size-game-chrome: 26.5rem;

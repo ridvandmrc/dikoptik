@@ -7,7 +7,11 @@
   justify-content: center;
   padding: var(--space-md);
   background: var(--color-overlay);
-  animation: overlay-in var(--motion-duration-base) var(--motion-easing);
+  animation: overlay-in var(--motion-duration-base) var(--motion-easing) both;
+
+  &[data-delayed='true'] {
+    animation-delay: calc(var(--motion-duration-base) * 3);
+  }
 }
 
 .panel {

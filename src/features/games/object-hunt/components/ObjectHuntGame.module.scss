@@ -1,0 +1,78 @@
+@use 'abstracts' as *;
+
+.game {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
+.progress {
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  padding: var(--space-xs);
+  list-style: none;
+
+  @include up(tablet) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  @include up(desktop) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  li {
+    display: flex;
+  }
+}
+
+.cell {
+  @include touch-target;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.object {
+  @include eye-levels;
+  display: flex;
+
+  svg {
+    width: var(--size-cell-icon);
+    height: var(--size-cell-icon);
+  }
+
+  @each $color in red, blue, green, yellow, purple, orange, cyan {
+    &[data-color='#{$color}'] {
+      @include eye-color(var(--game-#{$color}));
+    }
+  }
+
+  &[data-tilt='0'] {
+    transform: rotate(calc(var(--rotate-tilt) * -1));
+  }
+
+  &[data-tilt='2'] {
+    transform: rotate(var(--rotate-tilt));
+  }
+}

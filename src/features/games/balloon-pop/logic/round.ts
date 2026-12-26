@@ -1,5 +1,5 @@
 import type { BalloonSpec } from './types'
-import { createRandom, shuffle } from './random'
+import { createRandom, shuffle } from '../../../../utils/random'
 
 // The play area is filled with many small balloons, so the player sees everything at once.
 const TARGET_COUNT = 16

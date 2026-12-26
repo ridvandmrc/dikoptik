@@ -42,3 +42,21 @@
     white-space: normal;
   }
 }
+
+// Per-eye intensity for things in a game. Pair with data-brightness and data-contrast, and paint with
+// eye-color so it works for both HTML and SVG.
+@mixin eye-levels {
+  @for $level from 1 through 10 {
+    &[data-brightness='#{$level}'] {
+      --eye-brightness: var(--level-#{$level});
+    }
+
+    &[data-contrast='#{$level}'] {
+      opacity: var(--level-#{$level});
+    }
+  }
+}
+
+@mixin eye-color($color) {
+  color: color-mix(in srgb, #{$color} var(--eye-brightness, 100%), var(--game-black));
+}
